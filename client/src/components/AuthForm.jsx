@@ -3,7 +3,6 @@ import { api } from "../api.js";
 
 export default function AuthForm({ onLogin }) {
   const [isRegister, setIsRegister] = useState(false);
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -12,11 +11,9 @@ export default function AuthForm({ onLogin }) {
     e.preventDefault();
     try {
       const url = isRegister ? "/api/auth/register" : "/api/auth/login";
-      const body = isRegister ? { name, email, password } : { email, password };
-      const data = await api(url, { method: "POST", body: JSON.stringify(body) });
+      const data = await api(url, { method: "POST", body: JSON.stringify({ email, password }) });
       localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
-      onLogin(data.user);
+      onLogin(true);
     } catch (err) {
       setError(err.message);
     }
@@ -26,9 +23,6 @@ export default function AuthForm({ onLogin }) {
     <div className="box">
       <h2>{isRegister ? "Register" : "Login"}</h2>
       <form onSubmit={handleSubmit}>
-        {isRegister && (
-          <input placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} required />
-        )}
         <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         {error && <p className="error">{error}</p>}

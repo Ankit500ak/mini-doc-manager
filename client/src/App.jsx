@@ -5,7 +5,7 @@ import UploadForm from "./components/UploadForm.jsx";
 import DocumentList from "./components/DocumentList.jsx";
 
 export default function App() {
-  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem("user") || "null"));
+  const [user, setUser] = useState(!!localStorage.getItem("token"));
   const [documents, setDocuments] = useState([]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -27,12 +27,6 @@ export default function App() {
     if (user) loadDocuments();
   }, [user, search, page]);
 
-  function logout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    setUser(null);
-  }
-
   if (!user)
     return (
       <div className="container">
@@ -44,7 +38,6 @@ export default function App() {
   return (
     <div className="container">
       <h1>Mini Document Manager</h1>
-      <p>Hi, {user.name} <button onClick={logout}>Logout</button></p>
 
       <UploadForm onUploaded={loadDocuments} />
 

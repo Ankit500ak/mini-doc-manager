@@ -37,10 +37,8 @@ router.post("/", (req, res) => {
 
       const doc = await Document.create({
         title,
-        description: description || "",
-        fileName: req.file.originalname,
+        description,
         filePath: req.file.filename,
-        fileSize: req.file.size,
         owner: req.userId
       });
       res.status(201).json(doc);
@@ -66,11 +64,10 @@ router.get("/", async (req, res) => {
 
     const total = await Document.countDocuments(filter);
     const documents = await Document.find(filter)
-      .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
       .limit(limit);
 
-    res.json({ documents, page, totalPages: Math.ceil(total / limit) || 1, total });
+    res.json({ documents, totalPages: Math.ceil(total / limit) || 1 });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

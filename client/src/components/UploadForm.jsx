@@ -6,12 +6,10 @@ export default function UploadForm({ onUploaded }) {
   const [description, setDescription] = useState("");
   const [file, setFile] = useState(null);
   const [error, setError] = useState("");
-  const [msg, setMsg] = useState("");
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
-    setMsg("");
     if (!file) return setError("Please select a file");
 
     const formData = new FormData();
@@ -25,7 +23,6 @@ export default function UploadForm({ onUploaded }) {
       setDescription("");
       setFile(null);
       e.target.reset();
-      setMsg("Uploaded successfully");
       onUploaded();
     } catch (err) {
       setError(err.message);
@@ -39,9 +36,7 @@ export default function UploadForm({ onUploaded }) {
         <input placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} required />
         <textarea placeholder="Description" value={description} onChange={(e) => setDescription(e.target.value)} />
         <input type="file" onChange={(e) => setFile(e.target.files[0])} />
-        <small>pdf, doc, docx, txt, jpg, png - max 5 MB</small>
         {error && <p className="error">{error}</p>}
-        {msg && <p className="success">{msg}</p>}
         <button type="submit">Upload</button>
       </form>
     </div>
