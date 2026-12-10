@@ -14,6 +14,7 @@ export default function DocumentList({ documents, onDeleted }) {
         <li key={doc._id}>
           <b>{doc.title}</b>
           {doc.description && <p>{doc.description}</p>}
+          <a href={"/uploads/" + doc.filePath} target="_blank">View</a>{" "}
           <button onClick={() => handleDelete(doc._id)}>Delete</button>
         </li>
       ))}

@@ -33,6 +33,7 @@ export default function App() {
   return (
     <div className="container">
       <h1>Mini Document Manager</h1>
+      <button onClick={() => { localStorage.removeItem("token"); setUser(false); }}>Logout</button>
       <UploadForm onUploaded={loadDocuments} />
       <h2>My Documents</h2>
       <input placeholder="Search..." value={search}
