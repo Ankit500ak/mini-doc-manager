@@ -1,5 +1,4 @@
 import { api } from "../api.js";
-
 export default function DocumentList({ documents, onDeleted }) {
   async function handleDelete(id) {
     try {
@@ -9,7 +8,6 @@ export default function DocumentList({ documents, onDeleted }) {
       alert(err.message);
     }
   }
-
   return (
     <ul className="doc-list">
       {documents.map((doc) => (

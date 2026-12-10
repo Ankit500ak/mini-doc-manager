@@ -4,13 +4,10 @@ const path = require("path");
 const fs = require("fs");
 const Document = require("../models/Document");
 const auth = require("../middleware/auth");
-
 const router = express.Router();
 router.use(auth);
-
 const uploadDir = path.join(__dirname, "..", "uploads");
 fs.mkdirSync(uploadDir, { recursive: true });
-
 const upload = multer({
   storage: multer.diskStorage({
     destination: uploadDir,
@@ -23,7 +20,6 @@ const upload = multer({
     else cb(new Error("Only pdf, doc, docx, txt, jpg, png files allowed"));
   }
 });
-
 router.post("/", (req, res) => {
   upload.single("file")(req, res, async (err) => {
     if (err) return res.status(400).json({ message: err.message });
@@ -34,7 +30,6 @@ router.post("/", (req, res) => {
         return res.status(400).json({ message: "Title is required" });
       }
       if (!req.file) return res.status(400).json({ message: "Please select a file" });
-
       const doc = await Document.create({
         title,
         description,
@@ -47,13 +42,11 @@ router.post("/", (req, res) => {
     }
   });
 });
-
 router.get("/", async (req, res) => {
   try {
     const search = req.query.search || "";
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 5;
-
     const filter = { owner: req.userId };
     if (search) {
       filter.$or = [
@@ -61,23 +54,19 @@ router.get("/", async (req, res) => {
         { description: { $regex: search, $options: "i" } }
       ];
     }
-
     const total = await Document.countDocuments(filter);
     const documents = await Document.find(filter)
       .skip((page - 1) * limit)
       .limit(limit);
-
     res.json({ documents, totalPages: Math.ceil(total / limit) || 1 });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 });
-
 router.delete("/:id", async (req, res) => {
   try {
     const doc = await Document.findOne({ _id: req.params.id, owner: req.userId });
     if (!doc) return res.status(404).json({ message: "Document not found" });
-
     const filePath = path.join(uploadDir, doc.filePath);
     if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
     await doc.deleteOne();
@@ -86,5 +75,4 @@ router.delete("/:id", async (req, res) => {
     res.status(404).json({ message: "Document not found" });
   }
 });
-
 module.exports = router;

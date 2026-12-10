@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { api } from "../api.js";
-
 export default function AuthForm({ onLogin }) {
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-
   async function handleSubmit(e) {
     e.preventDefault();
     try {
@@ -18,7 +16,6 @@ export default function AuthForm({ onLogin }) {
       setError(err.message);
     }
   }
-
   return (
     <div className="box">
       <h2>{isRegister ? "Register" : "Login"}</h2>
